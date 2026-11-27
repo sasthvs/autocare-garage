@@ -1,0 +1,479 @@
+/*=========================
+ 1. COMMON CSS
+ ========================*/
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+ }
+
+ html {
+       scroll-behavior: smooth;
+       scroll-padding-top: 85px;
+ }
+
+ body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #111;
+    color: white;
+    line-height: 1.6;
+ }
+
+ img {
+    display: block;
+    max-width: 100%;
+ }
+
+ a {
+    color: inherit;
+ }
+
+ .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    background: red;
+    color: white;
+    padding: 10px 15px;
+    z-index: 1000;
+ }
+
+ .skip-link:focus {
+    top: 10px;
+ }
+
+ /*================================
+      2. NAVIGATION BAR - FLEXBOX
+  ===============================*/
+  
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 8%;
+    background-color: #080808;
+    border-bottom: 1px solid #252525;
+  }
+
+  .logo span {
+    color: red;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: red;
+  }
+
+  a:focus-visible {
+    outline: 2px solid red;
+    outline-offset: 5px;
+  }
+
+
+  /*===========================
+    3. SECTION - HOME
+    POSITIONING + FLEXBOX
+  =============================*/
+
+  .home {
+    min-height: 600px;
+
+    position: relative;
+
+    background-image: url("./cwimages/cw2.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 80px 8%;
+    overflow: hidden;
+  }
+
+  /* DARK OVERLAY */
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.75)
+    );
+  }
+
+  .home-content {
+    position: relative;
+    z-index: 1;
+    max-height: 750px;
+  }
+
+  .eyebrow {
+    color: red;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+  }
+
+  .home-content h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+
+  .home-content h1 span {
+    color: red;
+  }
+
+  .hero-description {
+    color: #ddd;
+    font-size: 19px;
+    margin-bottom: 30px;
+  } 
+
+  /* BUTTON */
+
+  .btn {
+    display: inline-block;
+
+    background-color: red;
+    color: white;
+
+    padding: 13px 28px;
+    border-radius: 4px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  }
+
+  .btn:hover {
+    background-color: white;
+    color: red;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.2);
+  }
+
+  .hero-label {
+    position: absolute;
+    bottom: 25px;
+    right: 8%;
+
+    color: #ccc;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .hero-label span {
+    color: red;
+    font-weight: bold;
+  }
+
+  /*=======================
+     COMMON SECTION STYLING
+   ======================*/
+   
+   .section-padding {
+    padding: 85px 8%;
+   }
+
+   .section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+   }
+
+   .section-heading h2,
+   .contact h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+   }
+
+   .section-heading h2 span,
+   .contact h2 span {
+    color: red;
+   }
+
+   .section-heading > p:last-child {
+    color: #aaa;
+    font-size: 15px;
+   }
+
+
+   /*=========================
+   4. SECTION 2  SERVICES
+   CSS GRIID
+   =========================*/
+
+   .services {
+    background-color: #111;
+   }
+
+   .service-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+   }
+
+   .service-card {
+    background-color: #1d1d1d;
+    border: 1px solid #303030;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition: 
+    transform 0.3s ease,
+    border-color: 0.3s ease,
+    box-shadow 0.3s ease;
+   }
+
+   .service-card:hover {
+    transform: translateY(-8px);
+    border-color: red;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+   }
+
+   .card-image {
+    position: relative;
+    overflow: hidden;
+   }
+
+   .card-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+   }
+
+   .service-card:hover img,
+   .mod-card:hover img {
+    transform: scale(1.06);
+   }
+
+   .card-content {
+    padding: 22px;
+   }
+
+   .card-number {
+    color: red;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+   }
+
+   .card-content h3 {
+    font-size: 22px;
+    margin: 10px 0;
+   }
+
+   .card-content p {
+    color: #aaa;
+    font-size: 14px;
+   }
+
+   /*==================================
+   5. SECTION 3 - MODIFICATIONS
+   CSS GRID
+   ==================================*/
+
+
+   .modifications {
+    background-color: #1a1a1a;
+   }
+
+   .mod-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+
+    max-width: 950px;
+    margin: auto;
+   }
+
+   .mod-card {
+    background-color: #242424;
+    border: 1px solid #333;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    transition: 
+        transform 0.3s ease,
+        border-color 0.3s ease;
+   }
+
+   .mod-card:hover {
+    transform: translateY(-8px);
+    border-color: red;
+   }
+
+   .mod-card .card-image img {
+    height: 280px;
+   }
+
+   .image-label {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background-color: red;
+    color: white;
+
+    padding: 6px 12px;
+    border-radius: 3px;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+   }
+
+   /*==========================
+   6. SECTION 4 - CONTACT
+   =========================*/
+
+   .contact {
+    background-color: #101010;
+    text-align: center;
+   }
+
+   .contact-content {
+    max-width: 650px;
+    margin: auto;
+   }
+
+   .contact-description {
+    color: #aaa;
+    margin-bottom: 30px;
+   }
+
+   .contact-details {
+    margin-bottom: 30px;
+   }
+
+   .contact-details p {
+    margin: 15px 0;
+    color: #ddd;
+   }
+
+   .contact-details span {
+    color: red;
+    font-size: 22px;
+    margin-right: 10px;
+   }
+
+   /*=============================
+   7. FOOTER
+   ===========================*/
+
+   .footer {
+    background-color: #050505;
+    text-align: center;
+    padding: 22px 15px;
+    color: #888;
+    font-size: 13px;
+   }
+
+   /*================================
+   8. TABLET RESPONSIVE
+   ==================================*/
+
+   @media (max-width: 900px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-padding {
+        padding: 70px 5%;
+    }
+   
+
+}
+
+/*=============================
+9. MOBILE RESPONSIVE
+=============================*/
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .home {
+        min-height: 480px;
+        padding: 60px 5%;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+    .hero-label {
+        right: 5%;
+        font-size: 10px;
+    }
+
+    .section-padding {
+        padding: 60px 5%;
+    }
+
+    .service-container,
+    .mod-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card-image img,
+    .mod-card .card-image img {
+        height: 220px;
+    }
+}
+    
